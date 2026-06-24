@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verbora — Learn languages, one puzzle at a time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ---- Verbora token system ---- */
+  --ink: #14213D;            /* deep travel-journal navy */
+  --ink-soft: #2B3A60;
+  --paper: #FBF7EF;          /* aged passport paper */
+  --paper-dim: #F2ECDD;
+  --paper-line: #E4DBC4;
+  --coral: #FF6B4A;          /* stamp-ink coral, primary accent */
+  --coral-deep: #E8512F;
+  --sage: #7C9A78;           /* vocabulary-card sage green */
+  --sage-deep: #5C7A58;
+  --gold: #D8A13B;           /* wax-seal gold, sparing use */
+  --cream-tile: #FFF9EE;
+  --white: #FFFFFF;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --maxw: 1180px;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+}
+
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+ul{list-style:none;}
+
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--coral-deep);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.eyebrow::before{
+  content:'';
+  width:7px;height:7px;border-radius:50%;
+  background:var(--coral);
+  box-shadow:0 0 0 3px rgba(255,107,74,0.18);
+}
+
+h1,h2,h3{font-family:var(--font-display); font-weight:600; letter-spacing:-0.01em; color:var(--ink);}
+
+:focus-visible{outline:3px solid var(--coral); outline-offset:3px; border-radius:4px;}
+
+[data-i18n], [data-i18n-html]{}
+html[data-lang="en"] [data-lang-only="tr"]{display:none !important;}
+html[data-lang="tr"] [data-lang-only="en"]{display:none !important;}
+
+/* ---------- HEADER ---------- */
+header.site{
+  position:sticky; top:0; z-index:100;
+  background:rgba(251,247,239,0.86);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--paper-line);
+}
+.nav-row{
+  display:flex; align-items:center; justify-content:space-between;
+  height:74px;
+}
+.logo{
+  display:flex; align-items:center; gap:9px;
+  font-family:var(--font-display); font-weight:700; font-size:21px; color:var(--ink);
+}
+.logo-mark{
+  width:32px;height:32px; border-radius:9px;
+  background:var(--ink);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--cream-tile); font-family:var(--font-mono); font-weight:700; font-size:15px;
+  transform:rotate(-4deg);
+}
+.nav-links{display:flex; align-items:center; gap:34px;}
+.nav-links a{font-size:14.5px; font-weight:600; color:var(--ink-soft); transition:color .15s;}
+.nav-links a:hover{color:var(--coral-deep);}
+.nav-right{display:flex; align-items:center; gap:14px;}
+
+.lang-switch{
+  display:flex; border:1.5px solid var(--paper-line); border-radius:999px; padding:3px;
+  background:var(--white);
+}
+.lang-switch button{
+  font-family:var(--font-mono); font-size:12px; font-weight:700; letter-spacing:.03em;
+  padding:6px 11px; border-radius:999px; color:var(--ink-soft);
+  transition:background .15s, color .15s;
+}
+.lang-switch button.active{background:var(--ink); color:var(--cream-tile);}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font-weight:700; font-size:14.5px;
+  padding:12px 22px; border-radius:999px;
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  white-space:nowrap;
+}
+.btn-primary{
+  background:var(--coral); color:var(--white);
+  box-shadow:0 6px 0 var(--coral-deep);
+}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 0 var(--coral-deep);}
+.btn-primary:active{transform:translateY(2px); box-shadow:0 2px 0 var(--coral-deep);}
+.btn-ghost{
+  background:transparent; color:var(--ink); border:1.5px solid var(--ink);
+}
+.btn-ghost:hover{background:var(--ink); color:var(--cream-tile);}
+.btn-sm{padding:9px 16px; font-size:13.5px;}
+
+.nav-toggle{display:none;}
+@media (max-width: 880px){
+  .nav-links{display:none;}
+  .nav-toggle{
+    display:flex; width:38px;height:38px; align-items:center; justify-content:center;
+    border:1.5px solid var(--paper-line); border-radius:9px; background:var(--white);
+  }
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;
+  padding:88px 0 70px;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute; inset:0;
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--paper-line) 1.4px, transparent 1.4px);
+  background-size:26px 26px;
+  opacity:0.55;
+  mask-image:linear-gradient(to bottom, black, transparent 85%);
+}
+.hero-grid{
+  position:relative; z-index:2;
+  display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;
+}
+.hero-copy h1{
+  font-size:clamp(36px, 4.6vw, 60px);
+  line-height:1.05;
+  margin:18px 0 22px;
+}
+.hero-copy h1 em{
+  font-style:italic; color:var(--coral-deep);
+  position:relative;
+}
+.hero-sub{
+  font-size:18px; color:var(--ink-soft); max-width:480px; margin-bottom:30px;
+  line-height:1.55;
+}
+.hero-ctas{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:28px;}
+.btn-lg{padding:16px 28px; font-size:16px;}
+
+.store-badges{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+.store-badge{
+  display:flex; align-items:center; gap:9px;
+  background:var(--ink); color:var(--cream-tile);
+  padding:9px 16px; border-radius:11px;
+  opacity:0.46; position:relative; cursor:default;
+  font-size:12.5px;
+}
+.store-badge .store-badge-text strong{display:block; font-size:13.5px; font-family:var(--font-body); font-weight:700;}
+.store-badge .soon-pill{
+  position:absolute; top:-9px; right:-9px;
+  background:var(--coral); color:white; font-family:var(--font-mono);
+  font-size:9.5px; font-weight:700; letter-spacing:.04em;
+  padding:3px 7px; border-radius:999px; white-space:nowrap;
+}
+
+.hero-trustline{
+  display:flex; align-items:center; gap:10px;
+  font-size:13.5px; color:var(--ink-soft); font-weight:600;
+}
+.trust-avatars{display:flex;}
+.trust-avatars span{
+  width:28px;height:28px; border-radius:50%; border:2.5px solid var(--paper);
+  margin-left:-9px; display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-mono); font-size:10px; font-weight:700; color:white;
+}
+.trust-avatars span:first-child{margin-left:0;}
+
+/* Letter-tile signature element */
+.hero-visual{position:relative; display:flex; flex-direction:column; align-items:center; gap:22px;}
+.tile-row{display:flex; gap:9px; flex-wrap:wrap; justify-content:center;}
+.letter-tile{
+  width:54px; height:54px;
+  background:var(--cream-tile);
+  border:2px solid var(--ink);
+  border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-mono); font-weight:700; font-size:23px; color:var(--ink);
+  box-shadow:3px 4px 0 var(--ink);
+  cursor:pointer;
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s, background .18s, color .18s;
+  user-select:none;
+}
+.letter-tile:hover{
+  transform:translate(-2px,-4px) rotate(-3deg);
+  box-shadow:5px 8px 0 var(--ink);
+}
+.letter-tile.lit{
+  background:var(--sage); color:var(--white); border-color:var(--sage-deep);
+  box-shadow:3px 4px 0 var(--sage-deep);
+}
+.letter-tile.pulse{animation:tilePop .5s ease;}
+@keyframes tilePop{
+  0%{transform:scale(1);}
+  35%{transform:scale(1.18) rotate(-6deg);}
+  100%{transform:scale(1);}
+}
+.hero-visual-cap{font-family:var(--font-mono); font-size:12.5px; color:var(--ink-soft); text-align:center; max-width:260px;}
+.hero-visual-cap strong{color:var(--coral-deep);}
+
+.card-float{
+  position:absolute;
+  background:var(--white);
+  border:1.5px solid var(--paper-line);
+  border-radius:var(--radius-md);
+  padding:14px 16px;
+  box-shadow:0 14px 30px -10px rgba(20,33,61,0.18);
+  font-size:13px;
+  max-width:190px;
+  animation:floatY 5s ease-in-out infinite;
+}
+.card-float .cf-title{font-weight:700; color:var(--ink); margin-bottom:2px; font-family:var(--font-body);}
+.card-float .cf-meta{color:var(--ink-soft); font-size:12px;}
+.card-float.cf-1{top:-6px; right:-12px; animation-delay:.2s;}
+.card-float.cf-2{bottom:6px; left:-30px; animation-delay:1.1s;}
+@keyframes floatY{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-9px);}
+}
+@media (max-width: 980px){
+  .hero-grid{grid-template-columns:1fr; gap:48px;}
+  .card-float{display:none;}
+}
+@media (max-width: 540px){
+  .letter-tile{width:42px;height:42px; font-size:18px; border-radius:10px;}
+}
+
+/* ---------- SECTION SHELL ---------- */
+section{padding:84px 0;}
+.section-head{max-width:620px; margin-bottom:50px;}
+.section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+.section-head h2{font-size:clamp(28px, 3.2vw, 40px); margin-top:14px; line-height:1.12;}
+.section-head p{font-size:16.5px; color:var(--ink-soft); margin-top:14px;}
+
+/* ---------- TRUST BAR ---------- */
+.trustbar{
+  padding:30px 0;
+  border-top:1px solid var(--paper-line);
+  border-bottom:1px solid var(--paper-line);
+  background:var(--paper-dim);
+}
+.trustbar .wrap{
+  display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;
+}
+.trust-stat{display:flex; align-items:baseline; gap:8px;}
+.trust-stat strong{font-family:var(--font-display); font-size:25px; color:var(--ink);}
+.trust-stat span{font-size:13px; color:var(--ink-soft); font-weight:600;}
+.trust-langs{display:flex; gap:10px; flex-wrap:wrap;}
+.lang-chip{
+  display:flex; align-items:center; gap:7px;
+  background:var(--white); border:1.5px solid var(--paper-line); border-radius:999px;
+  padding:6px 13px 6px 8px; font-size:13px; font-weight:700;
+}
+.lang-chip .flag{width:20px;height:20px;border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; background:var(--sage); color:white;}
+
+/* ---------- PROBLEM (comparison format) ---------- */
+.problem{background:var(--ink); color:var(--cream-tile);}
+.problem .eyebrow{color:#FF9478;}
+.problem .eyebrow::before{background:#FF9478; box-shadow:0 0 0 3px rgba(255,148,120,0.22);}
+.problem .section-head h2{color:var(--cream-tile);}
+.problem .section-head p{color:#C9D2E8;}
+.problem-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+.problem-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:var(--radius-md);
+  padding:20px;
+  display:flex; flex-direction:column; gap:10px;
+}
+.pc-row{
+  display:flex; align-items:flex-start; gap:10px;
+  padding:12px 14px; border-radius:12px;
+}
+.pc-row.bad{background:rgba(239,90,72,0.12);}
+.pc-row.good{background:rgba(124,154,120,0.16);}
+.pc-row .pc-mark{
+  flex-shrink:0; width:22px; height:22px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:800; margin-top:1px;
+}
+.pc-row.bad .pc-mark{background:#EF5A48; color:white;}
+.pc-row.good .pc-mark{background:var(--sage); color:white;}
+.pc-row .pc-label{font-size:9.5px; font-family:var(--font-mono); letter-spacing:.05em; text-transform:uppercase; opacity:0.6; display:block; margin-bottom:3px;}
+.pc-row.bad .pc-label{color:#FFB3A8;}
+.pc-row.good .pc-label{color:#C9E0C5;}
+.pc-row p{font-size:14px; line-height:1.4; color:var(--cream-tile); margin:0; font-weight:600;}
+.pc-row.bad p{text-decoration:line-through; text-decoration-color:rgba(255,255,255,0.35); text-decoration-thickness:1.5px; opacity:0.75; font-weight:500;}
+@media (max-width:880px){.problem-grid{grid-template-columns:1fr;}}
+
+/* ---------- HOW IT WORKS ---------- */
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:30px; counter-reset:step;}
+.step{position:relative; padding-top:8px;}
+.step-num{
+  font-family:var(--font-display); font-size:46px; font-weight:600;
+  color:transparent;
+  -webkit-text-stroke:1.5px var(--coral);
+  line-height:1;
+  margin-bottom:10px; display:block;
+}
+.step h3{font-size:19px; margin-bottom:9px;}
+.step p{font-size:14.5px; color:var(--ink-soft); line-height:1.55;}
+.step-visual{
+  margin-top:18px; background:var(--white); border:1.5px solid var(--paper-line);
+  border-radius:var(--radius-md); padding:16px; box-shadow:0 10px 24px -12px rgba(20,33,61,0.12);
+}
+.mini-tiles{display:flex; gap:6px; margin-bottom:10px;}
+.mini-tile{
+  width:30px;height:30px; border-radius:7px; background:var(--cream-tile); border:1.5px solid var(--ink);
+  display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:700; font-size:13px;
+}
+.mini-tile.on{background:var(--sage); color:white; border-color:var(--sage-deep);}
+.mini-card{
+  background:var(--paper-dim); border-radius:10px; padding:10px 12px; font-size:12.5px;
+}
+.mini-card b{display:block; font-size:14px; margin-bottom:2px;}
+.mini-progress{height:8px; border-radius:6px; background:var(--paper-line); overflow:hidden; margin-top:4px;}
+.mini-progress i{display:block; height:100%; background:var(--sage); width:64%; border-radius:6px;}
+@media (max-width:880px){.steps{grid-template-columns:1fr; gap:42px;}}
+
+/* ---------- FEATURES ---------- */
+.features-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.feature-card{
+  background:var(--white); border:1.5px solid var(--paper-line); border-radius:var(--radius-md);
+  padding:26px 24px; transition:transform .18s, box-shadow .18s, border-color .18s;
+}
+.feature-card:hover{transform:translateY(-4px); box-shadow:0 16px 30px -14px rgba(20,33,61,0.16); border-color:var(--coral);}
+.feature-card .fc-icon{
+  width:44px;height:44px; border-radius:12px; background:var(--paper-dim);
+  display:flex; align-items:center; justify-content:center; font-size:21px; margin-bottom:16px;
+}
+.feature-card h3{font-size:17.5px; margin-bottom:8px;}
+.feature-card p{font-size:14px; color:var(--ink-soft); line-height:1.55;}
+@media (max-width:880px){.features-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:600px){.features-grid{grid-template-columns:1fr;}}
+
+/* ---------- APP PREVIEW (Bonus Spinner) ---------- */
+.preview{background:var(--paper-dim); overflow:hidden;}
+.preview-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:54px; align-items:center;}
+.spinner-mock{
+  position:relative; width:230px; height:230px; border-radius:50%;
+  background:conic-gradient(from -20deg, var(--coral) 0deg 60deg, var(--gold) 60deg 130deg, var(--sage) 130deg 200deg, var(--ink) 200deg 260deg, var(--coral-deep) 260deg 320deg, var(--sage-deep) 320deg 360deg);
+  margin:0 auto;
+  box-shadow:0 18px 40px -16px rgba(20,33,61,0.35), inset 0 0 0 8px var(--paper-dim);
+  display:flex; align-items:center; justify-content:center;
+  animation:spinSlow 14s linear infinite;
+}
+@keyframes spinSlow{to{transform:rotate(360deg);}}
+.spinner-hub{
+  width:74px;height:74px; border-radius:50%; background:var(--white);
+  display:flex; align-items:center; justify-content:center; font-size:26px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.18);
+}
+.spinner-wrap{position:relative;}
+.spinner-pin{
+  position:absolute; top:-10px; left:50%; transform:translateX(-50%);
+  width:0;height:0; border-left:11px solid transparent; border-right:11px solid transparent;
+  border-top:16px solid var(--ink); z-index:2;
+}
+.preview-copy .fc-list{margin-top:22px; display:flex; flex-direction:column; gap:14px;}
+.fc-list-item{display:flex; gap:12px; align-items:flex-start;}
+.fc-list-item .dot{
+  width:22px;height:22px; border-radius:50%; background:var(--sage); color:white; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; margin-top:2px;
+}
+.fc-list-item div b{display:block; font-size:15px; margin-bottom:2px;}
+.fc-list-item div span{font-size:13.5px; color:var(--ink-soft);}
+@media (max-width:880px){.preview-grid{grid-template-columns:1fr; gap:40px;}}
+
+/* ---------- TESTIMONIALS ---------- */
+.reviews-strip{
+  display:flex; align-items:center; gap:8px; justify-content:center; margin-bottom:46px; flex-wrap:wrap;
+}
+.stars{color:var(--gold); font-size:19px; letter-spacing:2px;}
+.reviews-grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+}
+.review-card{
+  background:var(--white); border:1.5px solid var(--paper-line); border-radius:var(--radius-md);
+  padding:22px; display:flex; flex-direction:column; gap:14px;
+}
+.review-top{display:flex; align-items:center; gap:11px;}
+.review-avatar{
+  width:38px;height:38px;border-radius:50%; display:flex; align-items:center; justify-content:center;
+  color:white; font-weight:700; font-size:14px; font-family:var(--font-mono); flex-shrink:0;
+}
+.review-name{font-weight:700; font-size:14.5px;}
+.review-handle{font-size:12.5px; color:var(--ink-soft);}
+.review-stars{color:var(--gold); font-size:13px; letter-spacing:1.5px;}
+.review-text{font-size:14.5px; color:var(--ink-soft); line-height:1.55;}
+.placeholder-tag{
+  display:inline-block; margin-top:auto; align-self:flex-start;
+  font-family:var(--font-mono); font-size:10px; letter-spacing:.04em;
+  color:var(--coral-deep); background:rgba(255,107,74,0.1); border-radius:6px; padding:3px 7px;
+}
+@media (max-width:880px){.reviews-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:600px){.reviews-grid{grid-template-columns:1fr;}}
+.review-photo-card{
+  position:relative; border-radius:var(--radius-md); overflow:hidden;
+  box-shadow:0 14px 30px -14px rgba(20,33,61,0.22);
+  transition:transform .2s ease;
+}
+.review-photo-card:hover{transform:translateY(-4px);}
+.review-photo-card img{width:100%; display:block; border-radius:var(--radius-md);}
+.review-photo-card .placeholder-tag{
+  position:absolute; top:10px; right:10px; margin-top:0;
+  background:rgba(255,255,255,0.92); backdrop-filter:blur(2px);
+}
+
+/* ---------- SPOTLIGHT TESTIMONIAL (single real photo) ---------- */
+.spotlight-testimonial{
+  display:grid; grid-template-columns:0.62fr 1fr; gap:40px; align-items:center;
+  max-width:880px; margin:0 auto;
+  background:var(--white); border:1.5px solid var(--paper-line); border-radius:var(--radius-lg);
+  padding:28px; box-shadow:0 18px 40px -20px rgba(20,33,61,0.18);
+}
+.spotlight-photo{position:relative; border-radius:var(--radius-md); overflow:hidden;}
+.spotlight-photo img{width:100%; display:block; border-radius:var(--radius-md);}
+.spotlight-photo .placeholder-tag{position:absolute; top:10px; right:10px; margin-top:0; background:rgba(255,255,255,0.92);}
+.spotlight-quote p{font-family:var(--font-display); font-size:21px; line-height:1.4; color:var(--ink); margin:14px 0 16px;}
+.spotlight-name{font-size:14px; font-weight:700; color:var(--ink-soft);}
+@media (max-width:760px){
+  .spotlight-testimonial{grid-template-columns:1fr; padding:20px;}
+  .spotlight-quote p{font-size:18px;}
+}
+
+/* ---------- FAQ ---------- */
+.faq-list{max-width:760px; margin:0 auto;}
+.faq-item{
+  border-bottom:1.5px solid var(--paper-line);
+}
+.faq-q{
+  width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:22px 4px; text-align:left; font-size:16.5px; font-weight:700; color:var(--ink);
+}
+.faq-q .plus{
+  flex-shrink:0; width:26px;height:26px; border-radius:50%; border:1.5px solid var(--ink);
+  display:flex; align-items:center; justify-content:center; font-size:15px; transition:transform .2s;
+}
+.faq-item.open .faq-q .plus{transform:rotate(45deg); background:var(--coral); border-color:var(--coral); color:white;}
+.faq-a{
+  max-height:0; overflow:hidden; transition:max-height .25s ease;
+}
+.faq-a-inner{padding:0 4px 22px; font-size:14.5px; color:var(--ink-soft); line-height:1.6; max-width:640px;}
+
+/* ---------- FINAL CTA / WAITLIST ---------- */
+.cta-final{
+  background:var(--ink); color:var(--cream-tile); position:relative; overflow:hidden;
+}
+.cta-final::before{
+  content:''; position:absolute; width:480px; height:480px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,107,74,0.28), transparent 70%);
+  top:-180px; right:-120px;
+}
+.cta-bg-phone{
+  position:absolute; right:6%; top:50%; transform:translateY(-50%);
+  width:220px; aspect-ratio:9/19.5; opacity:0.16; z-index:1;
+}
+.cta-bg-phone .img-ph{border-color:rgba(255,255,255,0.25); background:repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 2px, transparent 2px, transparent 14px);}
+.cta-bg-phone .ph-label{color:rgba(255,255,255,0.5);}
+@media (max-width:980px){.cta-bg-phone{display:none;}}
+.cta-box{
+  position:relative; z-index:2;
+  max-width:640px; margin:0 auto; text-align:center;
+}
+.cta-box h2{color:var(--cream-tile); font-size:clamp(28px,3.6vw,42px); margin-bottom:14px;}
+.cta-box p{color:#C9D2E8; font-size:16px; margin-bottom:34px;}
+.waitlist-form{
+  display:flex; gap:10px; max-width:440px; margin:0 auto 16px; flex-wrap:wrap; justify-content:center;
+}
+.waitlist-form input[type="email"]{
+  flex:1; min-width:220px;
+  padding:15px 18px; border-radius:999px; border:1.5px solid rgba(255,255,255,0.25);
+  background:rgba(255,255,255,0.08); color:var(--cream-tile); font-size:15px;
+}
+.waitlist-form input[type="email"]::placeholder{color:#9FAAC8;}
+.waitlist-form input[type="email"]:focus{outline:2.5px solid var(--coral); background:rgba(255,255,255,0.12);}
+.waitlist-note{font-size:12.5px; color:#9FAAC8;}
+.waitlist-success{
+  display:none; background:rgba(124,154,120,0.18); border:1.5px solid var(--sage);
+  border-radius:14px; padding:16px 20px; font-size:14.5px; max-width:440px; margin:0 auto 16px;
+}
+.waitlist-success.show{display:block;}
+.cta-store-row{display:flex; gap:12px; justify-content:center; margin-top:28px; flex-wrap:wrap;}
+
+/* ---------- FOOTER ---------- */
+footer.site{padding:50px 0 36px; border-top:1px solid var(--paper-line);}
+.footer-row{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px;}
+.footer-links{display:flex; gap:22px; flex-wrap:wrap;}
+.footer-links a{font-size:13.5px; color:var(--ink-soft); font-weight:600;}
+.footer-links a:hover{color:var(--coral-deep);}
+.footer-copy{font-size:13px; color:var(--ink-soft);}
+.footer-social{display:flex; gap:12px;}
+.footer-social a{
+  width:34px;height:34px; border-radius:50%; border:1.5px solid var(--paper-line);
+  display:flex; align-items:center; justify-content:center; font-size:14px;
+}
+.footer-social a:hover{background:var(--ink); color:var(--cream-tile); border-color:var(--ink);}
+
+/* ---------- SCROLL REVEAL ---------- */
+.reveal{opacity:0; transform:translateY(18px); transition:opacity .55s ease, transform .55s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+/* ---------- IMAGE PLACEHOLDERS (replace with real assets — see GORSEL_BRIEF.md) ---------- */
+.img-ph{
+  position:relative;
+  background:repeating-linear-gradient(135deg, rgba(20,33,61,0.06) 0px, rgba(20,33,61,0.06) 2px, transparent 2px, transparent 14px);
+  border:2px dashed var(--paper-line);
+  border-radius:var(--radius-lg);
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+}
+.img-ph img{width:100%; height:100%; object-fit:cover; display:block;}
+.img-ph.fit-contain img{object-fit:contain;}
+.img-ph .ph-label{
+  display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; padding:18px;
+  color:var(--ink-soft);
+}
+.img-ph .ph-icon{font-size:30px; opacity:0.55;}
+.img-ph .ph-text{font-family:var(--font-mono); font-size:11.5px; letter-spacing:.02em; line-height:1.5; max-width:220px;}
+.img-ph .ph-text b{color:var(--coral-deep); display:block; margin-bottom:2px; font-size:12px;}
+
+.ph-phone-hero{
+  width:100%; max-width:340px; aspect-ratio:941/1672; margin:0 auto;
+  border-radius:38px; border-width:3px;
+  box-shadow:0 24px 50px -20px rgba(20,33,61,0.35);
+}
+.ph-video-card{ aspect-ratio:4/5; border-radius:var(--radius-md); border-width:1.5px; }
+.ph-wide-feature{ aspect-ratio:16/9; border-radius:var(--radius-lg); }
+.ph-spinner-screen{ width:100%; max-width:280px; aspect-ratio:9/17; margin:0 auto; border-radius:32px; border-width:3px; }
+.ph-avatar{ width:38px;height:38px; border-radius:50%; border-width:1.5px; flex-shrink:0; }
+.ph-avatar .ph-icon{font-size:14px;}
+.ph-cta-phone{ width:100%; max-width:260px; aspect-ratio:9/19.5; margin:0 auto; border-radius:36px; border-width:3px; opacity:0.9; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-row">
+    <a href="#top" class="logo">
+      <span class="logo-mark">V</span>
+      Verbora
+    </a>
+    <nav class="nav-links">
+      <a href="#how-it-works" data-lang-only="tr">Nasıl Çalışır</a>
+      <a href="#how-it-works" data-lang-only="en">How it works</a>
+      <a href="#features" data-lang-only="tr">Özellikler</a>
+      <a href="#features" data-lang-only="en">Features</a>
+      <a href="#reviews" data-lang-only="tr">Yorumlar</a>
+      <a href="#reviews" data-lang-only="en">Reviews</a>
+      <a href="#faq" data-lang-only="tr">Sorular</a>
+      <a href="#faq" data-lang-only="en">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="active" data-setlang="tr" id="langBtnTr">TR</button>
+        <button data-setlang="en" id="langBtnEn">EN</button>
+      </div>
+      <a href="#waitlist" class="btn btn-primary btn-sm" data-lang-only="tr">Erken Erişim</a>
+      <a href="#waitlist" class="btn btn-primary btn-sm" data-lang-only="en">Get Early Access</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow" data-lang-only="tr">ÇOK YAKINDA · İLK 1.000 KİŞİYE ÖZEL ERİŞİM</span>
+      <span class="eyebrow" data-lang-only="en">COMING SOON · EARLY ACCESS FOR THE FIRST 1,000</span>
+
+      <h1 data-lang-only="tr">Harfleri çöz,<br><em>bir dili</em> öğren.</h1>
+      <h1 data-lang-only="en">Solve the letters,<br>learn <em>a language</em>.</h1>
+
+      <p class="hero-sub" data-lang-only="tr">
+        Verbora, kelime bulmacalarını gerçek bir dil öğrenme yolculuğuna çeviren bir oyun.
+        Her çözdüğün kelime bir sözcük kartı açar — anlamı, örnek cümlesi ve seviyesiyle.
+      </p>
+      <p class="hero-sub" data-lang-only="en">
+        Verbora turns word puzzles into a real language-learning journey.
+        Every word you solve unlocks a vocabulary card — meaning, example, and level included.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#waitlist" class="btn btn-primary btn-lg" data-lang-only="tr">Bekleme Listesine Katıl</a>
+        <a href="#waitlist" class="btn btn-primary btn-lg" data-lang-only="en">Join the Waitlist</a>
+        <a href="#how-it-works" class="btn btn-ghost btn-lg" data-lang-only="tr">Nasıl çalışır?</a>
+        <a href="#how-it-works" class="btn btn-ghost btn-lg" data-lang-only="en">See how it works</a>
+      </div>
+
+      <div class="store-badges" aria-hidden="false">
+        <span class="store-badge"><span class="soon-pill" data-lang-only="tr">YAKINDA</span><span class="soon-pill" data-lang-only="en">SOON</span>
+          <span class="store-badge-text"><strong>App Store</strong></span>
+        </span>
+        <span class="store-badge"><span class="soon-pill" data-lang-only="tr">YAKINDA</span><span class="soon-pill" data-lang-only="en">SOON</span>
+          <span class="store-badge-text"><strong>Google Play</strong></span>
+        </span>
+      </div>
+
+      <div class="hero-trustline" style="margin-top:22px;">
+        <span class="trust-avatars" id="trustAvatars"></span>
+        <span data-lang-only="tr">İngilizce, İspanyolca ve İtalyanca ile başlıyoruz</span>
+        <span data-lang-only="en">Launching with English, Spanish &amp; Italian</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="img-ph ph-phone-hero fit-contain" style="border:none; background:none; box-shadow:none;">
+        <img src="images/hero-phone-mockup.jpg" alt="Verbora app — letter wheel and puzzle grid" loading="eager" style="filter:drop-shadow(0 24px 40px rgba(20,33,61,0.32));">
+      </div>
+      <div class="card-float cf-1">
+        <div class="cf-title">amore</div>
+        <div class="cf-meta" data-lang-only="tr">İtalyanca · A1 · isim</div>
+        <div class="cf-meta" data-lang-only="en">Italian · A1 · noun</div>
+      </div>
+      <div class="card-float cf-2">
+        <div class="cf-title" data-lang-only="tr">+5 kelime kartı 🎉</div>
+        <div class="cf-title" data-lang-only="en">+5 vocabulary cards 🎉</div>
+        <div class="cf-meta" data-lang-only="tr">Seviye tamamlandı</div>
+        <div class="cf-meta" data-lang-only="en">Level complete</div>
+      </div>
+      <div class="tile-row" id="heroTiles" aria-label="Verbora letter tiles, click to play">
+        <!-- letters injected by JS -->
+      </div>
+      <p class="hero-visual-cap" data-lang-only="tr">Bu arada — harflere dokun, <strong>VERBORA</strong> kelimesini bul.</p>
+      <p class="hero-visual-cap" data-lang-only="en">Meanwhile — tap the tiles, spell out <strong>VERBORA</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- USED BY LANGUAGE LEARNERS — spotlight testimonial photo -->
+<section style="padding-top:54px; padding-bottom:54px;">
+  <div class="wrap">
+    <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+      <span class="eyebrow" data-lang-only="tr">ERKEN TEST KULLANICILARI</span>
+      <span class="eyebrow" data-lang-only="en">EARLY TESTERS</span>
+      <h2 data-lang-only="tr" style="font-size:clamp(22px,2.6vw,30px);">Dil öğrenenler tarafından test ediliyor 👀</h2>
+      <h2 data-lang-only="en" style="font-size:clamp(22px,2.6vw,30px);">Being tested by language learners 👀</h2>
+    </div>
+    <div class="spotlight-testimonial reveal">
+      <div class="spotlight-photo">
+        <img src="images/testimonial-photo.jpg" alt="Beta tester playing Verbora">
+        <span class="placeholder-tag">PLACEHOLDER</span>
+      </div>
+      <div class="spotlight-quote">
+        <span class="stars">★★★★★</span>
+        <p data-lang-only="tr">"Birkaç gün önce indirdim ve şimdiden 40 kelime öğrendim. Bulmacaları çözerken zaman nasıl geçti anlamıyorum."</p>
+        <p data-lang-only="en">"Downloaded it a few days ago and I've already learned 40 words. I don't even notice time passing while solving the puzzles."</p>
+        <div class="spotlight-name" data-lang-only="tr">— Beta test kullanıcısı</div>
+        <div class="spotlight-name" data-lang-only="en">— Beta tester</div>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:24px; font-size:12.5px; color:var(--ink-soft); font-family:var(--font-mono);" data-lang-only="tr">
+      ⚠️ Yer tutucu görsel — gerçek beta kullanıcı videoları/fotoğrafları ile değiştirilecek.
+    </p>
+    <p style="text-align:center; margin-top:24px; font-size:12.5px; color:var(--ink-soft); font-family:var(--font-mono);" data-lang-only="en">
+      ⚠️ Placeholder photo — will be replaced with real beta-tester videos/photos.
+    </p>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trustbar">
+  <div class="wrap">
+    <div class="trust-stat">
+      <strong>3</strong>
+      <span data-lang-only="tr">öğrenilebilir dil</span>
+      <span data-lang-only="en">languages to learn</span>
+    </div>
+    <div class="trust-stat">
+      <strong>A1→C1</strong>
+      <span data-lang-only="tr">CEFR ilerleme sistemi</span>
+      <span data-lang-only="en">CEFR progression</span>
+    </div>
+    <div class="trust-stat">
+      <strong>0</strong>
+      <span data-lang-only="tr">yanlış kelime cezası</span>
+      <span data-lang-only="en">penalty for wrong guesses</span>
+    </div>
+    <div class="trust-langs">
+      <span class="lang-chip"><span class="flag" style="background:var(--coral);">EN</span> English</span>
+      <span class="lang-chip"><span class="flag" style="background:var(--gold);">ES</span> Español</span>
+      <span class="lang-chip"><span class="flag" style="background:var(--ink);">IT</span> Italiano</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-lang-only="tr">VERBORA FARKI</span>
+      <span class="eyebrow" data-lang-only="en">THE VERBORA DIFFERENCE</span>
+      <h2 data-lang-only="tr">Diğer dil uygulamaları iş gibi gelir.<br>Verbora oyun gibi gelir.</h2>
+      <h2 data-lang-only="en">Other language apps feel like homework.<br>Verbora feels like play.</h2>
+      <p data-lang-only="tr">Aynı sorunu çözen iki farklı yaklaşım. Hangisinin beş dakikadan sonra bırakılmadığını sen söyle.</p>
+      <p data-lang-only="en">Two different approaches to the same problem. You decide which one you'd still be using after five minutes.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card reveal">
+        <div class="pc-row bad">
+          <span class="pc-mark">✕</span>
+          <div>
+            <span class="pc-label" data-lang-only="tr">DİĞER UYGULAMALAR</span>
+            <span class="pc-label" data-lang-only="en">OTHER APPS</span>
+            <p data-lang-only="tr">Aynı flashcard'ı 10 kere gösterir, motivasyonu öldürür</p>
+            <p data-lang-only="en">Show the same flashcard 10 times and kill your motivation</p>
+          </div>
+        </div>
+        <div class="pc-row good">
+          <span class="pc-mark">✓</span>
+          <div>
+            <span class="pc-label">VERBORA</span>
+            <p data-lang-only="tr">Her kelime bir bulmacanın içinde — oynayarak akılda kalır</p>
+            <p data-lang-only="en">Every word lives inside a puzzle — it sticks because you played it</p>
+          </div>
+        </div>
+      </div>
+      <div class="problem-card reveal">
+        <div class="pc-row bad">
+          <span class="pc-mark">✕</span>
+          <div>
+            <span class="pc-label" data-lang-only="tr">DİĞER UYGULAMALAR</span>
+            <span class="pc-label" data-lang-only="en">OTHER APPS</span>
+            <p data-lang-only="tr">Can kaybı, seri kaybı, yanlış cevap cezası</p>
+            <p data-lang-only="en">Lost lives, broken streaks, wrong-answer penalties</p>
+          </div>
+        </div>
+        <div class="pc-row good">
+          <span class="pc-mark">✓</span>
+          <div>
+            <span class="pc-label">VERBORA</span>
+            <p data-lang-only="tr">Sıfır ceza. İstediğin kadar dene, hiçbir şey kaybetmezsin</p>
+            <p data-lang-only="en">Zero penalty. Try as many times as you want, lose nothing</p>
+          </div>
+        </div>
+      </div>
+      <div class="problem-card reveal">
+        <div class="pc-row bad">
+          <span class="pc-mark">✕</span>
+          <div>
+            <span class="pc-label" data-lang-only="tr">DİĞER UYGULAMALAR</span>
+            <span class="pc-label" data-lang-only="en">OTHER APPS</span>
+            <p data-lang-only="tr">Bir ders gibi tasarlanmış, açması bile zor gelir</p>
+            <p data-lang-only="en">Designed like a classroom — hard to even open</p>
+          </div>
+        </div>
+        <div class="pc-row good">
+          <span class="pc-mark">✓</span>
+          <div>
+            <span class="pc-label">VERBORA</span>
+            <p data-lang-only="tr">Gerçek bir bulmaca oyunu — öğrenme bunun yan etkisi</p>
+            <p data-lang-only="en">A real puzzle game — learning is just the side effect</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <div class="wrap">
+    <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+      <span class="eyebrow" data-lang-only="tr">NASIL ÇALIŞIR</span>
+      <span class="eyebrow" data-lang-only="en">HOW IT WORKS</span>
+      <h2 data-lang-only="tr">Üç adımda kelime kartına dönüşen<br>bir bulmaca.</h2>
+      <h2 data-lang-only="en">A puzzle that becomes<br>a vocabulary card in three steps.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="step-num">01</span>
+        <h3 data-lang-only="tr">Harfleri çöz</h3>
+        <h3 data-lang-only="en">Solve the letters</h3>
+        <p data-lang-only="tr">Sana verilen harf havuzundan kelimeleri bul, bulmaca tahtasına yerleştir. Yanlış denemenin bedeli yok, istediğin kadar dene.</p>
+        <p data-lang-only="en">Find words from your letter pool and place them on the board. Wrong guesses cost nothing — try as many times as you like.</p>
+        <div class="step-visual">
+          <div class="mini-tiles">
+            <span class="mini-tile on">A</span><span class="mini-tile on">M</span><span class="mini-tile on">O</span><span class="mini-tile">R</span><span class="mini-tile">E</span>
+          </div>
+          <div class="mini-card" data-lang-only="tr"><b>AMO</b>geçerli değil, devam et →</div>
+          <div class="mini-card" data-lang-only="en"><b>AMO</b>not valid yet, keep going →</div>
+        </div>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">02</span>
+        <h3 data-lang-only="tr">Anlamını öğren</h3>
+        <h3 data-lang-only="en">Learn what it means</h3>
+        <p data-lang-only="tr">Her çözdüğün kelime anında bir açıklama ve örnek cümle açar — kendi ana dilinde.</p>
+        <p data-lang-only="en">Every word you solve instantly opens a meaning and example sentence — in your own native language.</p>
+        <div class="step-visual" style="padding:14px; background:transparent; border:none; box-shadow:none;">
+          <img src="images/vocabulary-card-closeup.jpg" alt="Vocabulary card — amore" style="width:100%; max-width:200px; margin:0 auto; display:block; border-radius:16px; box-shadow:0 14px 28px -12px rgba(20,33,61,0.22);">
+        </div>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">03</span>
+        <h3 data-lang-only="tr">Kelime kartını topla</h3>
+        <h3 data-lang-only="en">Collect the vocabulary card</h3>
+        <p data-lang-only="tr">Kart otomatik olarak "Kelimelerim" koleksiyonuna eklenir. Seviyeler zorlaştıkça kelime dağarcığın büyür.</p>
+        <p data-lang-only="en">The card is added to your "My Vocabulary" collection automatically. As levels get harder, your vocabulary grows with them.</p>
+        <div class="step-visual">
+          <div class="mini-card" data-lang-only="tr"><b>A1 → A2</b>İlerleme</div>
+          <div class="mini-card" data-lang-only="en"><b>A1 → A2</b>Progress</div>
+          <div class="mini-progress"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" style="background:var(--paper-dim);">
+  <div class="wrap">
+    <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+      <span class="eyebrow" data-lang-only="tr">VERBORA NE SUNUYOR?</span>
+      <span class="eyebrow" data-lang-only="en">WHAT DOES VERBORA INCLUDE?</span>
+      <h2 data-lang-only="tr">Bir oyunun keyfi,<br>bir dersin kazancı.</h2>
+      <h2 data-lang-only="en">The fun of a game,<br>the payoff of a lesson.</h2>
+    </div>
+
+    <div class="img-ph ph-wide-feature reveal" style="margin-bottom:54px; border:none; background:var(--ink);">
+      <img src="images/feature-overview.jpg" alt="Verbora app screens — puzzle, vocabulary collection, Bonus Spinner" loading="lazy">
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="fc-icon">🧠</div>
+        <h3 data-lang-only="tr">CEFR tabanlı ilerleme</h3>
+        <h3 data-lang-only="en">CEFR-based progression</h3>
+        <p data-lang-only="tr">A1'den C1'e kadar; her seviye, gerçek bir dil yeterliliği standardına göre kademeli olarak zorlaşır.</p>
+        <p data-lang-only="en">From A1 to C1 — every level gets harder in step with a real language-proficiency standard.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="fc-icon">📇</div>
+        <h3 data-lang-only="tr">Kişisel kelime koleksiyonu</h3>
+        <h3 data-lang-only="en">Your own vocabulary library</h3>
+        <p data-lang-only="tr">Çözdüğün her kelime "Kelimelerim" bölümünde kalır. Favorile, filtrele, tekrar et.</p>
+        <p data-lang-only="en">Every word you solve stays in "My Vocabulary." Favorite it, filter it, review it.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="fc-icon">🚫</div>
+        <h3 data-lang-only="tr">Sıfır ceza, sınırsız deneme</h3>
+        <h3 data-lang-only="en">Zero penalty, unlimited tries</h3>
+        <p data-lang-only="tr">Yanlış kelime yok, can kaybı yok, süre cezası yok. İstediğin kadar harfleri karıştır — bedava.</p>
+        <p data-lang-only="en">No wrong-word punishment, no lost lives, no time penalty. Shuffle the letters as much as you want — for free.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="fc-icon">🎡</div>
+        <h3 data-lang-only="tr">Bonus Spinner</h3>
+        <h3 data-lang-only="en">Bonus Spinner</h3>
+        <p data-lang-only="tr">Her seviyeyi tamamladığında bir sembol kazan, sembolleri biriktir, ödülleri çevir.</p>
+        <p data-lang-only="en">Earn a symbol every time you finish a level, collect them, and spin for rewards.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="fc-icon">🌍</div>
+        <h3 data-lang-only="tr">3 dil, kendi ana dilinde</h3>
+        <h3 data-lang-only="en">3 languages, in your own language</h3>
+        <p data-lang-only="tr">İngilizce, İspanyolca ve İtalyanca öğren; açıklamaları Türkçe veya İngilizce oku.</p>
+        <p data-lang-only="en">Learn English, Spanish, or Italian — read every explanation in Turkish or English.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="fc-icon">🔥</div>
+        <h3 data-lang-only="tr">Adil seri sistemi</h3>
+        <h3 data-lang-only="en">A streak system that's fair</h3>
+        <p data-lang-only="tr">Günlük seriler seni motive eder ama suçlu hissettirmez. Seri koruyucu her zaman elinin altında.</p>
+        <p data-lang-only="en">Daily streaks keep you motivated, never guilty. A streak saver is always within reach.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP PREVIEW / BONUS SPINNER -->
+<section class="preview">
+  <div class="wrap preview-grid">
+    <div class="reveal">
+      <div class="img-ph ph-spinner-screen fit-contain" style="border:none; background:none;">
+        <img src="images/bonus-spinner-screen.jpg" alt="Verbora Bonus Spinner reward wheel screen" loading="lazy" style="filter:drop-shadow(0 20px 40px rgba(20,33,61,0.3));">
+      </div>
+    </div>
+    <div class="preview-copy reveal">
+      <span class="eyebrow" data-lang-only="tr">ÖDÜL SİSTEMİ</span>
+      <span class="eyebrow" data-lang-only="en">REWARD SYSTEM</span>
+      <h2 data-lang-only="tr">Her seviye seni bir<br>ödüle yaklaştırır.</h2>
+      <h2 data-lang-only="en">Every level brings you<br>closer to a reward.</h2>
+      <p style="font-size:16px;color:var(--ink-soft);margin-top:14px;" data-lang-only="tr">Seviyeleri tamamla, sembol topla, Bonus Spinner'ı çevir. Kumar değil — sadece adil, şeffaf bir ödül döngüsü.</p>
+      <p style="font-size:16px;color:var(--ink-soft);margin-top:14px;" data-lang-only="en">Finish levels, collect symbols, spin the Bonus Spinner. Not gambling — just a fair, transparent reward loop.</p>
+      <div class="fc-list">
+        <div class="fc-list-item">
+          <span class="dot">✓</span>
+          <div>
+            <b data-lang-only="tr">Ödül oranları her zaman görünür</b>
+            <b data-lang-only="en">Reward odds are always visible</b>
+            <span data-lang-only="tr">Hiçbir gizli yüzde yok.</span>
+            <span data-lang-only="en">No hidden percentages, ever.</span>
+          </div>
+        </div>
+        <div class="fc-list-item">
+          <span class="dot">✓</span>
+          <div>
+            <b data-lang-only="tr">Reklamla zorunlu değil</b>
+            <b data-lang-only="en">Never forced through ads</b>
+            <span data-lang-only="tr">İzlemek istersen ekstra ödül kazanırsın, izlemezsen kaybetmezsin.</span>
+            <span data-lang-only="en">Watch one for a bonus if you want — skip it and lose nothing.</span>
+          </div>
+        </div>
+        <div class="fc-list-item">
+          <span class="dot">✓</span>
+          <div>
+            <b data-lang-only="tr">Coin'ler ipucu içindir, zafer için değil</b>
+            <b data-lang-only="en">Coins are for hints, not for winning</b>
+            <span data-lang-only="tr">Hiçbir seviye coin olmadan imkansız değildir.</span>
+            <span data-lang-only="en">No level is ever impossible without spending coins.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" data-lang-only="tr">YORUMLAR</span>
+      <span class="eyebrow" data-lang-only="en">REVIEWS</span>
+      <h2 data-lang-only="tr">Erken erişim kullanıcılarımız<br>ne diyecek?</h2>
+      <h2 data-lang-only="en">What our early-access<br>users will say.</h2>
+      <p data-lang-only="tr">Bunlar henüz gerçek yorumlar değil — Verbora yayınlanana kadar yer tutucu örnek kartlar. Gerçek geri bildirimlerle değiştirilecekler.</p>
+      <p data-lang-only="en">These aren't real reviews yet — placeholder example cards until Verbora launches. They'll be replaced with real feedback.</p>
+    </div>
+    <div class="reviews-strip">
+      <span class="stars">★★★★★</span>
+      <span style="font-weight:700;font-size:14.5px;" data-lang-only="tr">Hedef: 4.8+ ortalama puan</span>
+      <span style="font-weight:700;font-size:14.5px;" data-lang-only="en">Target: 4.8+ average rating</span>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-photo-card reveal">
+        <img data-lang-only="tr" src="images/avatar-2-tr.jpg" alt="Mert A. yorumu">
+        <img data-lang-only="en" src="images/avatar-2-en.jpg" alt="Mert A. review">
+        <span class="placeholder-tag" data-lang-only="tr">YER TUTUCU</span>
+        <span class="placeholder-tag" data-lang-only="en">PLACEHOLDER</span>
+      </div>
+      <div class="review-photo-card reveal">
+        <img data-lang-only="tr" src="images/avatar-1-tr.jpg" alt="Derya S. yorumu">
+        <img data-lang-only="en" src="images/avatar-1-en.jpg" alt="Derya S. review">
+        <span class="placeholder-tag" data-lang-only="tr">YER TUTUCU</span>
+        <span class="placeholder-tag" data-lang-only="en">PLACEHOLDER</span>
+      </div>
+      <div class="review-photo-card reveal">
+        <img data-lang-only="tr" src="images/avatar-3-tr.jpg" alt="Elif K. yorumu">
+        <img data-lang-only="en" src="images/avatar-3-en.jpg" alt="Elif K. review">
+        <span class="placeholder-tag" data-lang-only="tr">YER TUTUCU</span>
+        <span class="placeholder-tag" data-lang-only="en">PLACEHOLDER</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--paper-dim);">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" data-lang-only="tr">SIKÇA SORULANLAR</span>
+      <span class="eyebrow" data-lang-only="en">FAQ</span>
+      <h2 data-lang-only="tr">Sormadan önce<br>cevaplayalım.</h2>
+      <h2 data-lang-only="en">Answered before<br>you have to ask.</h2>
+    </div>
+    <div class="faq-list reveal" id="faqList">
+
+      <div class="faq-item open">
+        <button class="faq-q">
+          <span data-lang-only="tr">Verbora ne zaman çıkıyor?</span>
+          <span data-lang-only="en">When does Verbora launch?</span>
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <span data-lang-only="tr">Şu anda aktif geliştirme aşamasındayız. Bekleme listesine katılanlar, App Store ve Google Play'de yayınlanmadan önce erken erişim daveti alacak ilk kişiler olacak.</span>
+            <span data-lang-only="en">We're in active development right now. Waitlist members will be the first to get an early-access invite, before we launch on the App Store and Google Play.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          <span data-lang-only="tr">Hangi dilleri öğrenebilirim?</span>
+          <span data-lang-only="en">Which languages can I learn?</span>
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <span data-lang-only="tr">İlk sürümde İngilizce, İspanyolca ve İtalyanca öğrenebileceksin. Açıklamalar Türkçe veya İngilizce gösterilir. Daha fazla dil zamanla eklenecek.</span>
+            <span data-lang-only="en">At launch you'll be able to learn English, Spanish, and Italian, with explanations shown in Turkish or English. More languages will be added over time.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          <span data-lang-only="tr">Ücretsiz mi?</span>
+          <span data-lang-only="en">Is it free?</span>
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <span data-lang-only="tr">Evet. Verbora ücretsiz oynanabilir; coin'ler ve isteğe bağlı reklamlar ipucu gibi yardımcı özellikleri açar. Hiçbir seviye ödeme yapmadan imkansız değildir.</span>
+            <span data-lang-only="en">Yes. Verbora is free to play — coins and optional ads unlock helpers like hints. No level is ever impossible without paying.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          <span data-lang-only="tr">Yanlış kelime yazarsam ne olur?</span>
+          <span data-lang-only="en">What happens if I guess a wrong word?</span>
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <span data-lang-only="tr">Hiçbir şey kaybetmezsin. Can sistemi, seri kaybı ya da süre cezası yok. Harfleri istediğin kadar karıştırabilir, istediğin kadar deneyebilirsin.</span>
+            <span data-lang-only="en">You lose nothing. There's no lives system, no streak loss, no time penalty. Shuffle the letters and try again as many times as you like.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          <span data-lang-only="tr">Bonus Spinner kumar mı?</span>
+          <span data-lang-only="en">Is the Bonus Spinner gambling?</span>
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <span data-lang-only="tr">Hayır. Para yatırarak çevirmiyorsun — sembolleri seviye tamamlayarak kazanıyorsun. Ödül oranları her zaman şeffaf şekilde gösterilir.</span>
+            <span data-lang-only="en">No. You don't pay money to spin — you earn symbols by completing levels, and reward odds are always shown transparently.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          <span data-lang-only="tr">Hangi cihazlarda çalışacak?</span>
+          <span data-lang-only="en">Which devices will it run on?</span>
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <span data-lang-only="tr">Verbora hem iOS hem Android için geliştiriliyor ve her iki platformda da yayınlanacak.</span>
+            <span data-lang-only="en">Verbora is being built for both iOS and Android, and will launch on both platforms.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA / WAITLIST -->
+<section class="cta-final" id="waitlist">
+  <div class="cta-bg-phone" aria-hidden="true">
+    <div class="img-ph" style="width:100%; height:100%; border-radius:34px;" data-asset="cta-background-phone.png">
+      <div class="ph-label">
+        <span class="ph-icon">📱</span>
+        <span class="ph-text"><b>#7</b></span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <span class="eyebrow" data-lang-only="tr" style="color:#FF9478;">SIRANI AYIR</span>
+      <span class="eyebrow" data-lang-only="en" style="color:#FF9478;">SAVE YOUR SPOT</span>
+      <h2 data-lang-only="tr">İlk harfleri çözen<br>sen ol.</h2>
+      <h2 data-lang-only="en">Be one of the first<br>to solve the letters.</h2>
+      <p data-lang-only="tr">Bekleme listesine katıl, Verbora yayınlandığında ilk 1.000 kişiden biri olarak erken erişim daveti al.</p>
+      <p data-lang-only="en">Join the waitlist and be one of the first 1,000 people invited when Verbora launches.</p>
+
+      <form class="waitlist-form" id="waitlistForm">
+        <input type="email" id="waitlistEmail" placeholder="sen@eposta.com" data-lang-only="tr" required>
+        <input type="email" id="waitlistEmailEn" placeholder="you@email.com" data-lang-only="en" required>
+        <button type="submit" class="btn btn-primary btn-lg" data-lang-only="tr">Katıl</button>
+        <button type="submit" class="btn btn-primary btn-lg" data-lang-only="en">Join</button>
+      </form>
+      <div class="waitlist-success" id="waitlistSuccess">
+        <span data-lang-only="tr">🎉 Teşekkürler! Listedesin — yayınlandığımızda ilk haber alanlardan olacaksın.</span>
+        <span data-lang-only="en">🎉 Thanks! You're on the list — you'll be one of the first to know when we launch.</span>
+      </div>
+      <p class="waitlist-note" data-lang-only="tr">Spam yok. Yalnızca lansman güncellemeleri. İstediğin zaman çık.</p>
+      <p class="waitlist-note" data-lang-only="en">No spam. Launch updates only. Unsubscribe anytime.</p>
+
+      <div class="cta-store-row">
+        <span class="store-badge"><span class="soon-pill" data-lang-only="tr">YAKINDA</span><span class="soon-pill" data-lang-only="en">SOON</span>
+          <span class="store-badge-text"><strong>App Store</strong></span>
+        </span>
+        <span class="store-badge"><span class="soon-pill" data-lang-only="tr">YAKINDA</span><span class="soon-pill" data-lang-only="en">SOON</span>
+          <span class="store-badge-text"><strong>Google Play</strong></span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap footer-row">
+    <a href="#top" class="logo">
+      <span class="logo-mark">V</span>
+      Verbora
+    </a>
+    <nav class="footer-links">
+      <a href="#" data-lang-only="tr">Gizlilik Politikası</a>
+      <a href="#" data-lang-only="en">Privacy Policy</a>
+      <a href="#" data-lang-only="tr">Kullanım Şartları</a>
+      <a href="#" data-lang-only="en">Terms of Use</a>
+      <a href="mailto:hello@verbora.app">Contact</a>
+    </nav>
+    <div class="footer-social">
+      <a href="#" aria-label="Instagram">IG</a>
+      <a href="#" aria-label="TikTok">TT</a>
+      <a href="#" aria-label="X">X</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:22px;">
+    <p class="footer-copy">© 2026 Verbora. <span data-lang-only="tr">Tüm hakları saklıdır.</span><span data-lang-only="en">All rights reserved.</span></p>
+  </div>
+</footer>
+
+<!-- JS_PLACEHOLDER -->
+<script>
+(function(){
+  // ---------- LANGUAGE SWITCH ----------
+  var html = document.documentElement;
+  var btnTr = document.getElementById('langBtnTr');
+  var btnEn = document.getElementById('langBtnEn');
+  function setLang(lang){
+    html.setAttribute('data-lang', lang);
+    html.setAttribute('lang', lang);
+    btnTr.classList.toggle('active', lang === 'tr');
+    btnEn.classList.toggle('active', lang === 'en');
+    try{ localStorage.setItem('verbora-lang', lang); }catch(e){}
+  }
+  btnTr.addEventListener('click', function(){ setLang('tr'); });
+  btnEn.addEventListener('click', function(){ setLang('en'); });
+  // detect browser language on first load
+  (function initLang(){
+    var saved = null;
+    try{ saved = localStorage.getItem('verbora-lang'); }catch(e){}
+    if(saved === 'tr' || saved === 'en'){ setLang(saved); return; }
+    var nav = (navigator.language || 'tr').toLowerCase();
+    setLang(nav.indexOf('tr') === 0 ? 'tr' : 'en');
+  })();
+
+  // ---------- LETTER TILES: spell VERBORA ----------
+  var word = 'VERBORA';
+  var tileRow = document.getElementById('heroTiles');
+  var litCount = 0;
+  word.split('').forEach(function(ch, i){
+    var t = document.createElement('div');
+    t.className = 'letter-tile';
+    t.textContent = ch;
+    t.setAttribute('role','button');
+    t.setAttribute('tabindex','0');
+    t.dataset.index = i;
+    tileRow.appendChild(t);
+  });
+  var tiles = Array.prototype.slice.call(tileRow.children);
+
+  function litTiles(){ return tiles.filter(function(t){ return t.classList.contains('lit'); }).length; }
+
+  function activate(tile){
+    if(tile.classList.contains('lit')) return;
+    var nextIndex = litTiles();
+    var tileIndex = parseInt(tile.dataset.index, 10);
+    if(tileIndex !== nextIndex){
+      // must be solved in order, gentle shake hint instead of breaking flow
+      tile.classList.remove('pulse');
+      void tile.offsetWidth;
+      tile.style.transform = 'translateX(3px)';
+      setTimeout(function(){ tile.style.transform = ''; }, 140);
+      return;
+    }
+    tile.classList.add('lit','pulse');
+    setTimeout(function(){ tile.classList.remove('pulse'); }, 500);
+    if(litTiles() === tiles.length){
+      setTimeout(resetTiles, 1100);
+    }
+  }
+  function resetTiles(){
+    tiles.forEach(function(t){ t.classList.remove('lit'); });
+  }
+  tiles.forEach(function(t){
+    t.addEventListener('click', function(){ activate(t); });
+    t.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); activate(t); }
+    });
+  });
+
+  // ---------- TRUST AVATARS ----------
+  var avatarColors = ['#FF6B4A','#7C9A78','#D8A13B','#14213D'];
+  var avatarLetters = ['A','M','S','J'];
+  var avatarsEl = document.getElementById('trustAvatars');
+  avatarLetters.forEach(function(l, i){
+    var s = document.createElement('span');
+    s.style.background = avatarColors[i % avatarColors.length];
+    s.textContent = l;
+    avatarsEl.appendChild(s);
+  });
+
+  // ---------- FAQ ACCORDION ----------
+  var faqItems = document.querySelectorAll('.faq-item');
+  function syncFaqHeight(item){
+    var a = item.querySelector('.faq-a');
+    var inner = item.querySelector('.faq-a-inner');
+    if(item.classList.contains('open')){
+      a.style.maxHeight = inner.scrollHeight + 'px';
+    } else {
+      a.style.maxHeight = '0px';
+    }
+  }
+  faqItems.forEach(function(item){
+    syncFaqHeight(item);
+    item.querySelector('.faq-q').addEventListener('click', function(){
+      var wasOpen = item.classList.contains('open');
+      faqItems.forEach(function(other){ other.classList.remove('open'); syncFaqHeight(other); });
+      if(!wasOpen){ item.classList.add('open'); syncFaqHeight(item); }
+    });
+  });
+  window.addEventListener('resize', function(){
+    faqItems.forEach(function(item){ if(item.classList.contains('open')) syncFaqHeight(item); });
+  });
+
+  // ---------- WAITLIST FORM ----------
+  var form = document.getElementById('waitlistForm');
+  var success = document.getElementById('waitlistSuccess');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var lang = html.getAttribute('data-lang');
+    var emailInput = lang === 'tr' ? document.getElementById('waitlistEmail') : document.getElementById('waitlistEmailEn');
+    var email = (emailInput.value || '').trim();
+    if(!email || !email.includes('@')){
+      emailInput.style.outline = '2.5px solid #FF6B4A';
+      setTimeout(function(){ emailInput.style.outline = ''; }, 1200);
+      return;
+    }
+    // NOTE: no backend wired yet — store locally as a placeholder.
+    try{
+      var list = JSON.parse(localStorage.getItem('verbora-waitlist') || '[]');
+      list.push({ email: email, ts: Date.now() });
+      localStorage.setItem('verbora-waitlist', JSON.stringify(list));
+    }catch(err){}
+    form.style.display = 'none';
+    success.classList.add('show');
+  });
+
+  // ---------- SCROLL REVEAL ----------
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+
+</body>
+</html>
